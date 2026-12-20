@@ -53,7 +53,6 @@ for path in paths {
     let full_path = path.path();
     
     let metadata = fs::metadata(&full_path)?;
-    metadata.is
     curEntry.Size = metadata.len();
     curEntry.isFile = metadata.is_file();
     Entries.push(curEntry);
