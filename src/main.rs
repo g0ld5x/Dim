@@ -25,7 +25,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 let mut paths: ReadDir;
 
 if argC > 0 {
-    paths = fs::read_dir(cliargs[0].to_str().expect("Failed.")).unwrap();
+    let path = match cliargs[0].to_str() {
+    Some(path) => path,
+    None => {
+        eprintln!("dim: cannot access '{}'.",cliargs[0].display());
+        return Ok(());
+    }
+};
+
+paths = match fs::read_dir(path) {
+    Ok(paths) => paths,
+    Err(_) => {
+        eprintln!("dim: cannot access '{}'.",cliargs[0].display());
+        return Ok(());
+    }
+};
 } else {
     paths = fs::read_dir("./").unwrap();
 }
@@ -34,13 +48,12 @@ let mut Entries: Vec<Entry> = Vec::new();
 
 for path in paths {
     let path = path.unwrap();
-
     let mut curEntry: Entry = Entry::default();
-
     curEntry.Name = path.file_name();
     let full_path = path.path();
+    
     let metadata = fs::metadata(&full_path)?;
-
+    metadata.is
     curEntry.Size = metadata.len();
     curEntry.isFile = metadata.is_file();
     Entries.push(curEntry);
