@@ -115,7 +115,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     Entries.sort_by(|a, b| a.Name.cmp(&b.Name));
     for i in 0..Entries.len() {
         if i != 0{
-            print!("   ");
+            print!("  ");
         }
         //println!("Name: {}, isDir: {} isSymLink: {} isFile: {} isExecutable: {}",Entries[i].Name.display(),Entries[i].isDir,Entries[i].isSymLink,Entries[i].isFile,Entries[i].isExecutable);
         if Entries[i].isDir == true {
