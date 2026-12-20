@@ -68,6 +68,7 @@ Configuration options will be documented here once implemented.
 Contributions, suggestions, and bug reports are welcome!
 
 If you find a bug or have an idea for a new feature, feel free to open an issue.
+This is my first project in Rust so be aware that the project might not be structured very well.
 
 ## License
 
